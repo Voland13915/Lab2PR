@@ -1,27 +1,77 @@
+### 1. Проверка health users-service
+GET http://localhost:3001/health
+
 ###
 
-### Получить все заказы
+### 2. Создать пользователя
+POST http://localhost:3001/users
+Content-Type: application/json
+
+{
+  "name": "Ivan Ivanov",
+  "email": "ivan@example.com"
+}
+
+###
+
+### 3. Получить всех пользователей
+GET http://localhost:3001/users
+
+###
+
+### 4. Получить пользователя по ID (вставь id из ответа шага 2)
+GET http://localhost:3001/users/767228b1-4e39-4368-a0a7-27c568ee3d1c
+###
+
+### 5. Обновить пользователя
+PUT http://localhost:3001/users/767228b1-4e39-4368-a0a7-27c568ee3d1c
+Content-Type: application/json
+
+{
+  "name": "Ivan Petrov"
+}
+
+###
+
+### 6. Проверка health orders-service
+GET http://localhost:3002/health
+
+###
+
+### 7. Создать заказ (вставь userId из ответа шага 2)
+POST http://localhost:3002/orders
+Content-Type: application/json
+
+{"userId": "767228b1-4e39-4368-a0a7-27c568ee3d1c", "items": [{"sku": "ABC", "qty": 2}]}
+
+###
+
+### 8. Получить все заказы
 GET http://localhost:3002/orders
 
 ###
 
-### Создать заказ (укажи реальный userId)
-POST http://localhost:3002/orders
+### 9. Получить заказ по ID (вставь id из ответа шага 7)
+GET http://localhost:3002/orders/a121cf19-9e1a-4763-b925-5355a72cdd43
+
+###
+
+### 10. Обновить заказ
+PUT http://localhost:3002/orders/a121cf19-9e1a-4763-b925-5355a72cdd43
 Content-Type: application/json
 
 {
-  "userId": "1",
   "items": [
-    { "sku": "ABC", "qty": 2 }
+    { "sku": "ABC", "qty": 5 }
   ]
 }
 
 ###
 
-### Получить заказ по ID
-GET http://localhost:3002/orders/1
+### 11. Удалить заказ
+DELETE http://localhost:3002/orders/a121cf19-9e1a-4763-b925-5355a72cdd43
 
 ###
 
-### Удалить заказ
-DELETE http://localhost:3002/orders/1
+### 12. Удалить пользователя
+DELETE http://localhost:3001/users/767228b1-4e39-4368-a0a7-27c568ee3d1c
