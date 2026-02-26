@@ -1,0 +1,25 @@
+Сборка образов
+docker build -t users-service ./users-service
+docker build -t orders-service ./orders-service
+
+Сеть
+docker network create lab2-net
+
+Запуск контейнеров
+docker run -d --name users-service --network lab2-net -p 3001:3001 users-service
+docker run -d --name orders-service --network lab2-net -p 3002:3002 -e USERS_SERVICE_URL=http://users-service:3001 orders-service
+
+Проверка
+docker ps
+docker logs users-service
+docker logs orders-service
+
+Остановка и удаление
+docker stop users-service orders-service
+docker rm users-service orders-service
+docker network rm lab2-net
+
+Полезные команды
+docker images              # список образов
+docker network ls          # список сетей
+docker exec -it users-service sh    # зайти внутрь контейнера
